@@ -16,5 +16,6 @@ demo/iter*.png
 */__pycache__/*
 /pnpflow.egg-info/*
 *.pt
-
+MSAI-celeba-attributes-prediction/
+pixel2style2pixel/
 build/

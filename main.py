@@ -58,7 +58,14 @@ def parse_args() -> argparse.Namespace:
 
 def main():
     args = parse_args()
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if torch.backends.mps.is_available():
+        device = torch.device("mps")
+    elif torch.cuda.is_available():
+        device = torch.device("cuda")
+    else:
+        device = torch.device("cpu")
+
+    print("device", device)
     print("device", device)
 
     if args.seed is not None:

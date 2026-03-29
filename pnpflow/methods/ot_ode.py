@@ -211,3 +211,19 @@ class OT_ODE(object):
         # Solve the inverse problem
         self.solve_ip(
             data_loaders[self.args.eval_split], degradation, sigma_noise)
+    
+    def invert_image(self, x):
+
+        x = x.clone().to(self.device)
+
+        timesteps = torch.linspace(1, 0, self.args.steps_ode).to(self.device)
+
+        dt = -1 / self.args.steps_ode
+
+        for t in timesteps:
+
+            vt = self.model_forward(x, t)
+
+            x = x + vt * dt
+
+        return x
