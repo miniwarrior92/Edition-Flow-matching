@@ -19,3 +19,4 @@ demo/iter*.png
 MSAI-celeba-attributes-prediction/
 pixel2style2pixel/
 build/
+.github/
